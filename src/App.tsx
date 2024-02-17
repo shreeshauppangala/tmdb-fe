@@ -5,7 +5,7 @@ import './App.css';
 
 const App = () => {
 
-  axios.defaults.baseURL = 'https://api.themoviedb.org/3/';
+  axios.defaults.baseURL = process.env.REACT_APP_BASE_URL;
   const AppRoutes = [
     {
       name: 'home',

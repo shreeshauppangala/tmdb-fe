@@ -15,7 +15,7 @@ const Cards = ({ type }: PropsI) => {
   const UseGetData = () =>
     useQuery({
       queryKey: ['data', type],
-      queryFn: () => axios.get(`trending/${type}/day?api_key=fd4330d5464c35f837dd8965063c26e9`),
+      queryFn: () => axios.get(`trending/${type}/day?api_key=${process.env.REACT_APP_API_KEY}`),
       select: ({ data }) => data,
     });
 

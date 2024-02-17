@@ -12,7 +12,7 @@ const Search = () => {
   const UseGetData = () =>
     useQuery({
       queryKey: ['data', query],
-      queryFn: () => axios.get(`search/multi?api_key=fd4330d5464c35f837dd8965063c26e9&query=${query}`),
+      queryFn: () => axios.get(`search/multi?api_key=${process.env.REACT_APP_API_KEY}&query=${query}`),
       select: ({ data }) => data,
     });
 
