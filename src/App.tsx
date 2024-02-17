@@ -1,9 +1,11 @@
 import { Route, BrowserRouter, Routes } from 'react-router-dom';
+import axios from 'axios';
 import { Details, Home, NotFoundPage } from 'Views';
 import './App.css';
 
 const App = () => {
 
+  axios.defaults.baseURL = 'https://api.themoviedb.org/3/';
   const AppRoutes = [
     {
       name: 'home',
