@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "baseUrl": "src",
+    "lib": ["dom", "dom.iterable", "esnext", "es5", "es6", "es2015", "es2017", "es2020"],
+    "allowJs": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "module": "esnext",
+    "noFallthroughCasesInSwitch": true,
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "src",
+    "stories",
+    "./node_modules/esbuild-plugin-lit/modules.d.ts",
+    "public/AddEditForm.tsx"
+  ],
+  "exclude": ["node_modules"],
+  "rules": {
+    "variable-name": [true, "allow-leading-underscore"]
+  }
+}

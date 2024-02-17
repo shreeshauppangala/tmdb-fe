@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "post-checkout": "npm install",
+    "pre-commit": [
+      "lint-staged",
+      "tsc"
+    ],
+    "post-commit": "git status"
+  }
+}
