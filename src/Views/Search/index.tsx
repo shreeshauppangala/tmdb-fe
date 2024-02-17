@@ -20,7 +20,7 @@ const Search = () => {
 */
   const UseGetData = () =>
     useQuery({
-      queryKey: ['data', debouncedValue],
+      queryKey: ['list', debouncedValue],
       queryFn: () => axios.get(`search/multi?api_key=${process.env.REACT_APP_API_KEY}&query=${debouncedValue}`),
       select: ({ data }) => data,
     });

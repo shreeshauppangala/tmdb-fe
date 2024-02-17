@@ -1,10 +1,4 @@
 {
-  "hooks": {
-    "post-checkout": "npm install",
-    "pre-commit": [
-      "lint-staged",
-      "tsc"
-    ],
-    "post-commit": "git status"
-  }
+  "src/**/*.{js,jsx,ts,tsx}": "eslint --fix",
+  "src/**/*.{js,jsx,ts,tsx,css,scss,md}": "prettier --write --ignore-unknown"
 }
