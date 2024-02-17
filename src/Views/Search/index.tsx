@@ -1,9 +1,18 @@
-import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
 import React, { useState } from 'react'
+import axios from 'axios';
+import { useQuery } from '@tanstack/react-query';
+import { useDebounce } from 'usehooks-ts';
 
 const Search = () => {
   const [query, setQuery] = useState('');
+
+  /**
+ * Debounces the value of the searchText variable using a delay of 500 milliseconds.
+ * @param {string} searchText - The value to debounce.
+ * @returns The debounced value of the searchText variable.
+ */
+  const debouncedValue = useDebounce(query, 500);
+
 
   /**
 * Custom hook that uses the `useQuery` hook from a query library to fetch profile data.
@@ -11,8 +20,8 @@ const Search = () => {
 */
   const UseGetData = () =>
     useQuery({
-      queryKey: ['data', query],
-      queryFn: () => axios.get(`search/multi?api_key=${process.env.REACT_APP_API_KEY}&query=${query}`),
+      queryKey: ['data', debouncedValue],
+      queryFn: () => axios.get(`search/multi?api_key=${process.env.REACT_APP_API_KEY}&query=${debouncedValue}`),
       select: ({ data }) => data,
     });
 
