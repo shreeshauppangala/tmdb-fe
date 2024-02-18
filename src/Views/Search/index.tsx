@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import axios from 'axios';
 import { useQuery } from '@tanstack/react-query';
 import { useDebounce } from 'usehooks-ts';
-import { Box, TextField, Typography, styled } from '@mui/material';
+import { Box, CircularProgress, TextField, Typography, styled } from '@mui/material';
 import { DataCards } from 'components';
 
 
@@ -65,7 +65,7 @@ const Search = () => {
         />
       </TextFieldComponent>
       {query.length ? <Typography>{data?.results?.length || 0} results found</Typography> : null}
-      <DataCards data={data?.results} isLoading={isLoading} />
+      {isLoading ? <CircularProgress /> : <DataCards data={data?.results} isLoading={isLoading} />}
     </Box>
   )
 }

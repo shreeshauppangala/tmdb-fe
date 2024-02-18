@@ -1,6 +1,6 @@
 
 import React from 'react'
-import { Avatar, Box, Typography, styled } from '@mui/material';
+import { Avatar, Backdrop, Box, CircularProgress, Typography, styled } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 // import { MovieShowApiResult, TvShowResult } from 'constants/interface';
 
@@ -37,7 +37,11 @@ const DataCards = ({ data, isLoading }: PropsI) => {
   const navigate = useNavigate()
   return (
     <CarouselCardContainer>
-      {!isLoading &&
+      {isLoading ?
+        <Backdrop open>
+          <CircularProgress />
+        </Backdrop>
+        :
         data.map((media: any) => {
           const name = media.title || media.name
           return (
