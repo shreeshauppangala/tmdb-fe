@@ -65,7 +65,7 @@ const Search = () => {
         />
       </TextFieldComponent>
       {query.length ? <Typography>{data?.results?.length || 0} results found</Typography> : null}
-      {isLoading ? <CircularProgress /> : <DataCards data={data?.results} isLoading={isLoading} />}
+      {isLoading ? <CircularProgress /> : <DataCards data={data?.results} isLoading={isLoading} isSearch />}
     </Box>
   )
 }

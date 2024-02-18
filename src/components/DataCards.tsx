@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 interface PropsI {
   data: any;
   isLoading: boolean
+  isSearch?: boolean
 }
 
 const CarouselCardContainer = styled(Box)(({ theme }) => ({
@@ -33,7 +34,7 @@ const CarouselCardContainer = styled(Box)(({ theme }) => ({
 }));
 
 
-const DataCards = ({ data, isLoading }: PropsI) => {
+const DataCards = ({ data, isLoading, isSearch }: PropsI) => {
   const navigate = useNavigate()
   return (
     <CarouselCardContainer>
@@ -52,7 +53,7 @@ const DataCards = ({ data, isLoading }: PropsI) => {
             >
               <Avatar className='image' src={`https://image.tmdb.org/t/p/original/${media.poster_path}`} variant='square' />
               <Typography variant='h6'>{name}</Typography>
-              <Typography>{media.media_type}</Typography>
+              {isSearch ? <Typography>{media.media_type}</Typography> : null}
             </Box>
           )
         })}
