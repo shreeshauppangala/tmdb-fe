@@ -13,7 +13,7 @@ const App = () => {
     },
     {
       name: 'Details',
-      path: ':id',
+      path: ':type/:id',
       Component: Details
     }
   ]

@@ -1,6 +1,7 @@
 
 import React from 'react'
 import { Avatar, Box, Typography, styled } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 // import { MovieShowApiResult, TvShowResult } from 'constants/interface';
 
 interface PropsI {
@@ -20,6 +21,7 @@ const CarouselCardContainer = styled(Box)(({ theme }) => ({
     boxShadow: '0px 2px 8px rgba(64,60,67,0.24)',
     backgroundSize: 'cover',
     margin: theme.spacing(0, 2),
+    cursor: 'pointer',
     '.image': {
       width: theme.spacing(25),
       height: 'auto',
@@ -31,22 +33,27 @@ const CarouselCardContainer = styled(Box)(({ theme }) => ({
 }));
 
 
-const DataCards = ({ data, isLoading }: PropsI) => (
-  <CarouselCardContainer>
-    {!isLoading &&
-      data.map((media: any) => {
-        const name = media.title || media.name
-        return (
-          <Box
-            className='data_card'
-            key={media.id}
-          >
-            <Avatar className='image' src={`https://image.tmdb.org/t/p/original/${media.poster_path}`} variant='square' />
-            <Typography variant='h6'>{name}</Typography>
-          </Box>
-        )
-      })}
-  </CarouselCardContainer>
-)
+const DataCards = ({ data, isLoading }: PropsI) => {
+  const navigate = useNavigate()
+  return (
+    <CarouselCardContainer>
+      {!isLoading &&
+        data.map((media: any) => {
+          const name = media.title || media.name
+          return (
+            <Box
+              className='data_card'
+              key={media.id}
+              onClick={() => navigate(`${media.media_type}/${media.id}`)}
+            >
+              <Avatar className='image' src={`https://image.tmdb.org/t/p/original/${media.poster_path}`} variant='square' />
+              <Typography variant='h6'>{name}</Typography>
+              <Typography>{media.media_type}</Typography>
+            </Box>
+          )
+        })}
+    </CarouselCardContainer>
+  )
+}
 
 export default DataCards
