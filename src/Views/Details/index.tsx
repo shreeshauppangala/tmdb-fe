@@ -20,7 +20,8 @@ const Container = styled(Box)(({ theme }) => ({
 }));
 
 const DetailsTypo = styled(Typography)(({ theme }) => ({
-  color: theme.palette.common.white
+  color: theme.palette.common.white,
+  fontWeight:700
 }))
 
 const Details = () => {
@@ -50,7 +51,7 @@ const Details = () => {
       :
       <Container sx={{ backgroundImage: `url(https://image.tmdb.org/t/p/original/${data?.poster_path})` }}>
         <DetailsTypo textAlign='center' variant='h1'>{data?.title || data?.name}</DetailsTypo>
-        <DetailsTypo>{data?.overview}</DetailsTypo>
+        <DetailsTypo >{data?.overview}</DetailsTypo>
         <Box display='flex' justifyContent='space-between' alignItems='center' mt={3}>
           <DetailsTypo>{dayjs(data?.release_date).format('DD MMMM YYYY')}</DetailsTypo>
           <DetailsTypo>{data?.runtime} minutes</DetailsTypo>
