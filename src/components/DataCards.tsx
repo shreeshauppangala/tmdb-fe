@@ -30,6 +30,10 @@ const CarouselCardContainer = styled(Box)(({ theme }) => ({
     '.overview': {
       ...theme.typography.body1,
     },
+
+    ':hover': {
+      boxShadow: '0px 20px 20px rgb(100 94 104 / 80%)',
+    }
   },
 }));
 
