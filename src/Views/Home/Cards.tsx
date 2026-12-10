@@ -1,35 +1,41 @@
-import { UseQueryResult, useQuery } from '@tanstack/react-query';
-import axios from 'axios';
-import { Typography } from '@mui/material';
-import { MovieShowApiResult, TvShowResult } from 'constants/interface';
+import { useQuery } from '@tanstack/react-query';
+import { fetchTrending } from 'api/tmdb';
 import { DataCards } from 'components';
+import { MovieShowApiResult, TvShowResult } from 'constants/interface';
 
-
-interface PropsI {
-  type: 'movie' | 'tv'
+interface CardsProps {
+  type: 'movie' | 'tv';
 }
 
-const Cards = ({ type }: PropsI) => {
+const SECTION_META: Record<CardsProps['type'], { title: string; id: string }> = {
+  movie: { title: 'Trending Movies', id: 'trending-movies' },
+  tv: { title: 'Trending TV Shows', id: 'trending-tv' },
+};
 
-  /**
-* Custom hook that uses the `useQuery` hook from a query library to fetch profile data.
-* @returns An object containing the profile data.
-*/
-  const UseGetData = (): UseQueryResult<MovieShowApiResult | TvShowResult, Error> =>
-    useQuery({
-      queryKey: ['data', type],
-      queryFn: () => axios.get(`trending/${type}/day?api_key=${process.env.REACT_APP_API_KEY}`),
-      select: ({ data }) => data,
-    });
-
-  const { data, isLoading } = UseGetData()
+const Cards = ({ type }: CardsProps) => {
+  const { data, isLoading, isError, error, refetch } = useQuery<
+    MovieShowApiResult | TvShowResult,
+    Error
+  >({
+    queryKey: ['trending', type],
+    queryFn: () => fetchTrending(type),
+  });
 
   return (
-    <>
-      <Typography variant='h2'>{type}</Typography>
-      <DataCards data={data?.results} isLoading={isLoading} />
-    </>
-  )
-}
+    <DataCards
+      data={data?.results}
+      isLoading={isLoading}
+      isError={isError}
+      errorMessage={error?.message}
+      onRetry={() => {
+        refetch();
+      }}
+      defaultMediaType={type}
+      sectionId={SECTION_META[type].id}
+      sectionTitle={SECTION_META[type].title}
+      prioritizeFirstImage={type === 'movie'}
+    />
+  );
+};
 
-export default Cards
+export default Cards;

@@ -12,7 +12,6 @@
     "@testing-library/user-event": "^13.5.0",
     "@types/jest": "^27.5.2",
     "@types/node": "^16.18.82",
-    "@types/react": "^18.2.56",
     "@types/react-dom": "^18.2.19",
     "ajv": "^8.12.0",
     "axios": "^1.6.7",
@@ -28,6 +27,7 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "serve": "node server.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
@@ -52,6 +52,7 @@
   "devDependencies": {
     "@babel/preset-typescript": "^7.23.3",
     "@tanstack/eslint-plugin-query": "^5.20.1",
+    "@types/react": "^19.3.3",
     "eslint": "^8.56.0",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-config-airbnb-typescript": "^17.1.0",
