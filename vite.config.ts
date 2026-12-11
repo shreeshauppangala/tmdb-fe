@@ -25,8 +25,7 @@ const tmdbApiGuardPlugin = (apiKey: string): Plugin => ({
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, ROOT_DIR, '');
   const apiKey = env.TMDB_API_KEY || env.REACT_APP_API_KEY || '';
-  const rawBaseUrl =
-    env.TMDB_BASE_URL || env.REACT_APP_BASE_URL || 'https://api.themoviedb.org/3/';
+  const rawBaseUrl = env.TMDB_BASE_URL || env.REACT_APP_BASE_URL || 'https://api.themoviedb.org/3/';
   const parsedUrl = new URL(rawBaseUrl);
   const basePath = parsedUrl.pathname.replace(/\/$/, '');
 

@@ -16,9 +16,7 @@ vi.mock('api/tmdb', async () => {
   };
 });
 
-const mockedFetchTrending = tmdbApi.fetchTrending as MockedFunction<
-  typeof tmdbApi.fetchTrending
->;
+const mockedFetchTrending = tmdbApi.fetchTrending as MockedFunction<typeof tmdbApi.fetchTrending>;
 const mockedSearchMulti = tmdbApi.searchMulti as MockedFunction<typeof tmdbApi.searchMulti>;
 const mockedFetchDetails = tmdbApi.fetchMediaDetails as MockedFunction<
   typeof tmdbApi.fetchMediaDetails
@@ -220,7 +218,9 @@ beforeEach(() => {
 test('renders trending movies and TV shows without calling search on empty input', async () => {
   render(<App queryClient={createTestClient()} />);
 
-  expect(await screen.findByRole('heading', { name: 'Dune: Part Two', level: 1 })).toBeInTheDocument();
+  expect(
+    await screen.findByRole('heading', { name: 'Dune: Part Two', level: 1 }),
+  ).toBeInTheDocument();
   expect(await screen.findByText('Shogun')).toBeInTheDocument();
   expect(mockedSearchMulti).not.toHaveBeenCalled();
 });
@@ -266,10 +266,7 @@ test('renders TV show details route with full API metadata, episodes, cast, vide
   fireEvent.click(screen.getByRole('button', { name: /watch trailer/i }));
   const iframe = screen.getByTitle('Official Trailer');
   expect(iframe).toBeInTheDocument();
-  expect(iframe).toHaveAttribute(
-    'src',
-    'https://www.youtube.com/embed/yAN5o71k?autoplay=1&rel=0',
-  );
+  expect(iframe).toHaveAttribute('src', 'https://www.youtube.com/embed/yAN5o71k?autoplay=1&rel=0');
 
   fireEvent.click(screen.getByRole('button', { name: /close video player/i }));
   expect(screen.queryByTitle('Official Trailer')).not.toBeInTheDocument();

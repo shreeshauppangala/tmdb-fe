@@ -117,7 +117,8 @@ const buildFacts = (type: string | undefined, data: MediaDetails): FactItem[] =>
       { label: 'Popularity', value: data.popularity ? data.popularity.toFixed(1) : '' },
       {
         label: 'Spoken Languages',
-        value: data.spoken_languages?.map((lang) => lang.english_name || lang.name).join(', ') || '',
+        value:
+          data.spoken_languages?.map((lang) => lang.english_name || lang.name).join(', ') || '',
       },
       {
         label: 'Countries',
@@ -139,7 +140,8 @@ const buildFacts = (type: string | undefined, data: MediaDetails): FactItem[] =>
       { label: 'Origin Country', value: data.origin_country?.join(', ') || '' },
       {
         label: 'Spoken Languages',
-        value: data.spoken_languages?.map((lang) => lang.english_name || lang.name).join(', ') || '',
+        value:
+          data.spoken_languages?.map((lang) => lang.english_name || lang.name).join(', ') || '',
       },
       { label: 'Popularity', value: data.popularity ? data.popularity.toFixed(1) : '' },
     ];
@@ -243,7 +245,10 @@ const Details = () => {
             gap: 4,
           }}
         >
-          <Skeleton variant='rounded' sx={{ width: '100%', aspectRatio: '2 / 3', height: 'auto' }} />
+          <Skeleton
+            variant='rounded'
+            sx={{ width: '100%', aspectRatio: '2 / 3', height: 'auto' }}
+          />
           <Box sx={{ display: 'grid', gap: 2, alignContent: 'start' }}>
             <Skeleton variant='text' width='65%' height={52} />
             <Skeleton variant='text' width='40%' height={28} />
@@ -311,8 +316,7 @@ const Details = () => {
   const tagline = !isPersonDetails(type, data) ? data.tagline : '';
   const overviewText = isPersonDetails(type, data) ? data.biography : data.overview;
   const { homepage } = data;
-  const imdbId =
-    isMovieDetails(type, data) || isPersonDetails(type, data) ? data.imdb_id : null;
+  const imdbId = isMovieDetails(type, data) || isPersonDetails(type, data) ? data.imdb_id : null;
   const imdbUrl = imdbId
     ? `https://www.imdb.com/${isPersonDetails(type, data) ? 'name' : 'title'}/${imdbId}`
     : null;
@@ -333,9 +337,7 @@ const Details = () => {
 
   const facts = buildFacts(type, data);
   const personCredits = isPersonDetails(type, data) ? deduplicateCredits(data) : [];
-  const recommendations = !isPersonDetails(type, data)
-    ? (data.recommendations?.results ?? [])
-    : [];
+  const recommendations = !isPersonDetails(type, data) ? (data.recommendations?.results ?? []) : [];
 
   return (
     <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }}>
@@ -374,7 +376,13 @@ const Details = () => {
             >
               ← Back
             </Button>
-            <Button component={RouterLink} to='/' variant='text' size='small' sx={{ color: '#e2e8f0' }}>
+            <Button
+              component={RouterLink}
+              to='/'
+              variant='text'
+              size='small'
+              sx={{ color: '#e2e8f0' }}
+            >
               Home
             </Button>
           </Box>
@@ -453,7 +461,9 @@ const Details = () => {
 
             <Box sx={{ display: 'grid', gap: 1.75, alignContent: 'start' }}>
               <Box>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap', mb: 1.25 }}>
+                <Box
+                  sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap', mb: 1.25 }}
+                >
                   <Chip
                     label={type === 'tv' ? 'TV Series' : type === 'person' ? 'Person' : 'Movie'}
                     size='small'
@@ -482,7 +492,12 @@ const Details = () => {
                 <Typography
                   component='h1'
                   variant='h3'
-                  sx={{ fontSize: { xs: '1.85rem', sm: '2.45rem' }, fontWeight: 800, color: '#ffffff', lineHeight: 1.12 }}
+                  sx={{
+                    fontSize: { xs: '1.85rem', sm: '2.45rem' },
+                    fontWeight: 800,
+                    color: '#ffffff',
+                    lineHeight: 1.12,
+                  }}
                 >
                   {displayTitle}
                 </Typography>
@@ -494,7 +509,10 @@ const Details = () => {
                 ) : null}
 
                 {tagline ? (
-                  <Typography variant='subtitle1' sx={{ color: '#cbd5e1', fontStyle: 'italic', mt: 0.5 }}>
+                  <Typography
+                    variant='subtitle1'
+                    sx={{ color: '#cbd5e1', fontStyle: 'italic', mt: 0.5 }}
+                  >
                     &ldquo;{tagline}&rdquo;
                   </Typography>
                 ) : null}
@@ -554,17 +572,27 @@ const Details = () => {
               ) : null}
 
               <Box>
-                <Typography component='h2' variant='subtitle1' sx={{ fontWeight: 700, color: '#ffffff', mb: 0.5 }}>
+                <Typography
+                  component='h2'
+                  variant='subtitle1'
+                  sx={{ fontWeight: 700, color: '#ffffff', mb: 0.5 }}
+                >
                   {isPersonDetails(type, data) ? 'Biography' : 'Overview'}
                 </Typography>
-                <Typography variant='body2' sx={{ color: '#e2e8f0', lineHeight: 1.65, maxWidth: '68ch' }}>
+                <Typography
+                  variant='body2'
+                  sx={{ color: '#e2e8f0', lineHeight: 1.65, maxWidth: '68ch' }}
+                >
                   {overviewText || 'No description available.'}
                 </Typography>
               </Box>
 
               {directors.length > 0 ? (
                 <Box>
-                  <Typography variant='caption' sx={{ color: '#94a3b8', fontWeight: 700, display: 'block', mb: 0.75 }}>
+                  <Typography
+                    variant='caption'
+                    sx={{ color: '#94a3b8', fontWeight: 700, display: 'block', mb: 0.75 }}
+                  >
                     {directors.length === 1 ? 'DIRECTOR' : 'DIRECTORS'}
                   </Typography>
                   <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
@@ -597,7 +625,10 @@ const Details = () => {
 
               {isTvDetails(type, data) && data.created_by?.length > 0 ? (
                 <Box>
-                  <Typography variant='caption' sx={{ color: '#94a3b8', fontWeight: 700, display: 'block', mb: 0.75 }}>
+                  <Typography
+                    variant='caption'
+                    sx={{ color: '#94a3b8', fontWeight: 700, display: 'block', mb: 0.75 }}
+                  >
                     CREATED BY
                   </Typography>
                   <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>

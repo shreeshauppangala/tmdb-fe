@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { Box, IconButton, InputAdornment, styled,TextField, Typography } from '@mui/material';
+import { Box, IconButton, InputAdornment, styled, TextField, Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { useDebounceValue } from 'usehooks-ts';
 
@@ -112,7 +112,13 @@ const Search = () => {
                       size='small'
                       sx={{ minWidth: 36, minHeight: 36, color: '#cbd5e1' }}
                     >
-                      <svg width='18' height='18' viewBox='0 0 24 24' fill='none' aria-hidden='true'>
+                      <svg
+                        width='18'
+                        height='18'
+                        viewBox='0 0 24 24'
+                        fill='none'
+                        aria-hidden='true'
+                      >
                         <path
                           d='M18 6L6 18M6 6l12 12'
                           stroke='currentColor'
@@ -140,7 +146,12 @@ const Search = () => {
             color: '#f8fafc',
           }}
         >
-          <Typography role='status' aria-live='polite' variant='body2' sx={{ color: '#cbd5e1', mb: 1.5 }}>
+          <Typography
+            role='status'
+            aria-live='polite'
+            variant='body2'
+            sx={{ color: '#cbd5e1', mb: 1.5 }}
+          >
             {isSearching
               ? `Searching for "${query.trim()}"...`
               : isError

@@ -91,7 +91,10 @@ const AppShell = () => {
             <span>TMDB Discovery</span>
           </RouterLink>
 
-          <nav aria-label='Primary' style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+          <nav
+            aria-label='Primary'
+            style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}
+          >
             {isHome ? (
               <>
                 <a

@@ -5,6 +5,6 @@
   "printWidth": 100,
   "trailingComma": "all",
   "semi": true,
-  "endOfLine": "crlf",
+  "endOfLine": "lf",
   "arrowParens": "always"
 }

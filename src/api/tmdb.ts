@@ -35,9 +35,7 @@ export const getTmdbImageUrl = (
 export const fetchTrending = async (
   type: 'movie' | 'tv',
 ): Promise<MovieShowApiResult | TvShowResult> => {
-  const { data } = await tmdbClient.get<MovieShowApiResult | TvShowResult>(
-    `trending/${type}/day`,
-  );
+  const { data } = await tmdbClient.get<MovieShowApiResult | TvShowResult>(`trending/${type}/day`);
   return data;
 };
 
@@ -50,10 +48,7 @@ export const searchMulti = async (query: string): Promise<SearchShowPayload> => 
   return data;
 };
 
-export const fetchMediaDetails = async (
-  type: MediaType,
-  id: string,
-): Promise<MediaDetails> => {
+export const fetchMediaDetails = async (type: MediaType, id: string): Promise<MediaDetails> => {
   const appendToResponse =
     type === 'person' ? 'combined_credits' : 'credits,videos,recommendations';
 

@@ -1,4 +1,3 @@
-import DataCards from "./DataCards";
+import DataCards from './DataCards';
 
-
-export {DataCards}
+export { DataCards };

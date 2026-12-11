@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, Box, Button, Chip, Skeleton, styled,Typography } from '@mui/material';
+import { Alert, Box, Button, Chip, Skeleton, styled, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 
 import { getTmdbImageUrl } from 'api/tmdb';
@@ -44,7 +44,8 @@ const NavIconButton = styled('button')(() => ({
   color: 'var(--text-primary)',
   cursor: 'pointer',
   touchAction: 'manipulation',
-  transition: 'background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out',
+  transition:
+    'background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out',
   '&:hover:not(:disabled)': {
     backgroundColor: 'var(--surface-elevated)',
     borderColor: 'var(--accent-color)',
@@ -223,7 +224,12 @@ const DataCards = ({
 
   if (isError) {
     return (
-      <Box component='section' id={sectionId} aria-label={sectionTitle} sx={{ minWidth: 0, width: '100%' }}>
+      <Box
+        component='section'
+        id={sectionId}
+        aria-label={sectionTitle}
+        sx={{ minWidth: 0, width: '100%' }}
+      >
         <Typography component='h2' variant='h5' sx={{ fontWeight: 700, mb: 1.5 }}>
           {sectionTitle}
         </Typography>
@@ -263,7 +269,11 @@ const DataCards = ({
               display: 'inline-block',
             }}
           />
-          <Typography component='h2' variant='h5' sx={{ fontWeight: 800, letterSpacing: '-0.01em' }}>
+          <Typography
+            component='h2'
+            variant='h5'
+            sx={{ fontWeight: 800, letterSpacing: '-0.01em' }}
+          >
             {sectionTitle}
           </Typography>
           {!isLoading && items.length > 0 ? (
@@ -345,7 +355,10 @@ const DataCards = ({
                 bgcolor: 'var(--surface-card)',
               }}
             >
-              <Skeleton variant='rectangular' sx={{ width: '100%', aspectRatio: '2 / 3', height: 'auto' }} />
+              <Skeleton
+                variant='rectangular'
+                sx={{ width: '100%', aspectRatio: '2 / 3', height: 'auto' }}
+              />
               <Box sx={{ p: 1.5 }}>
                 <Skeleton variant='text' width='85%' height={22} />
                 <Skeleton variant='text' width='45%' height={18} />
@@ -395,13 +408,28 @@ const DataCards = ({
                         alt={`${title} ${mediaType === 'person' ? 'portrait' : 'poster'}`}
                         width={204}
                         height={306}
-                        style={mediaType === 'person' ? { objectPosition: 'center top' } : undefined}
+                        style={
+                          mediaType === 'person' ? { objectPosition: 'center top' } : undefined
+                        }
                         {...imgPriorityProps}
                       />
                     ) : (
                       <PosterFallback>
-                        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 }}>
-                          <svg width='36' height='36' viewBox='0 0 24 24' fill='none' aria-hidden='true'>
+                        <Box
+                          sx={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            gap: 1,
+                          }}
+                        >
+                          <svg
+                            width='36'
+                            height='36'
+                            viewBox='0 0 24 24'
+                            fill='none'
+                            aria-hidden='true'
+                          >
                             <rect
                               x='3'
                               y='5'

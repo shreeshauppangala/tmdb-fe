@@ -63,13 +63,7 @@ const formatDateShort = (raw: string | null | undefined): string | null => {
   return parsed.isValid() ? parsed.format('DD MMM YYYY') : null;
 };
 
-const SnapshotEntities = ({
-  label,
-  items,
-}: {
-  label: string;
-  items: CompanyOrNetwork[];
-}) => (
+const SnapshotEntities = ({ label, items }: { label: string; items: CompanyOrNetwork[] }) => (
   <Box>
     <Typography
       variant='caption'
@@ -199,7 +193,12 @@ export const HeroSnapshotCard = ({
               </Typography>
               <Typography
                 variant='body2'
-                sx={{ fontWeight: 600, color: '#f8fafc', wordBreak: 'break-word', lineHeight: 1.35 }}
+                sx={{
+                  fontWeight: 600,
+                  color: '#f8fafc',
+                  wordBreak: 'break-word',
+                  lineHeight: 1.35,
+                }}
               >
                 {fact.value}
               </Typography>
@@ -210,9 +209,7 @@ export const HeroSnapshotCard = ({
 
       {hasNetworks && networks ? <SnapshotEntities label='Networks' items={networks} /> : null}
 
-      {hasCompanies && companies ? (
-        <SnapshotEntities label='Production' items={companies} />
-      ) : null}
+      {hasCompanies && companies ? <SnapshotEntities label='Production' items={companies} /> : null}
 
       {hasAliases && alsoKnownAs ? (
         <Box>
@@ -548,13 +545,7 @@ const PersonAvatarGrid = ({
   );
 };
 
-export const CreditsSection = ({
-  cast,
-  crew,
-}: {
-  cast?: CastMember[];
-  crew?: CrewMember[];
-}) => {
+export const CreditsSection = ({ cast, crew }: { cast?: CastMember[]; crew?: CrewMember[] }) => {
   const topCastItems: PersonRowItem[] = (cast ?? []).map((person) => ({
     key: person.credit_id || `cast-${person.id}-${person.character}`,
     id: person.id,
@@ -590,11 +581,7 @@ export const CreditsSection = ({
       ) : null}
 
       {keyCrewItems.length > 0 ? (
-        <PersonAvatarGrid
-          title='Key Crew'
-          ariaLabel='Featured Crew'
-          items={keyCrewItems}
-        />
+        <PersonAvatarGrid title='Key Crew' ariaLabel='Featured Crew' items={keyCrewItems} />
       ) : null}
     </Box>
   );
@@ -651,7 +638,14 @@ export const VideosSection = ({
                 },
               }}
             >
-              <Box sx={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', bgcolor: '#0b0f19' }}>
+              <Box
+                sx={{
+                  position: 'relative',
+                  width: '100%',
+                  aspectRatio: '16 / 9',
+                  bgcolor: '#0b0f19',
+                }}
+              >
                 <img
                   src={`https://img.youtube.com/vi/${video.key}/hqdefault.jpg`}
                   alt=''
@@ -799,7 +793,9 @@ export const VideoPlayerDialog = ({
               </svg>
             </IconButton>
           </Box>
-          <Box sx={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', bgcolor: '#000000' }}>
+          <Box
+            sx={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', bgcolor: '#000000' }}
+          >
             <iframe
               title={activeVideo.name}
               src={`https://www.youtube.com/embed/${activeVideo.key}?autoplay=1&rel=0`}

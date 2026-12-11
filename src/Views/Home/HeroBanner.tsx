@@ -17,10 +17,7 @@ const HeroBanner = ({ searchSlot }: HeroBannerProps) => {
   });
 
   const featured = data?.results?.[0];
-  const backdropUrl = getTmdbImageUrl(
-    featured?.backdrop_path || featured?.poster_path,
-    'w1280',
-  );
+  const backdropUrl = getTmdbImageUrl(featured?.backdrop_path || featured?.poster_path, 'w1280');
   const featuredTitle =
     featured && 'title' in featured ? featured.title : 'Discover Movies & TV Shows';
   const featuredYear =
@@ -119,8 +116,18 @@ const HeroBanner = ({ searchSlot }: HeroBannerProps) => {
 
           {isLoading ? (
             <>
-              <Skeleton variant='text' width='65%' height={54} sx={{ bgcolor: 'rgba(255,255,255,0.12)' }} />
-              <Skeleton variant='text' width='90%' height={26} sx={{ bgcolor: 'rgba(255,255,255,0.1)' }} />
+              <Skeleton
+                variant='text'
+                width='65%'
+                height={54}
+                sx={{ bgcolor: 'rgba(255,255,255,0.12)' }}
+              />
+              <Skeleton
+                variant='text'
+                width='90%'
+                height={26}
+                sx={{ bgcolor: 'rgba(255,255,255,0.1)' }}
+              />
             </>
           ) : (
             <>
@@ -148,7 +155,8 @@ const HeroBanner = ({ searchSlot }: HeroBannerProps) => {
                   overflow: 'hidden',
                 }}
               >
-                {featured?.overview || 'Browse today’s trending movies, TV shows, and people on TMDB.'}
+                {featured?.overview ||
+                  'Browse today’s trending movies, TV shows, and people on TMDB.'}
               </Typography>
             </>
           )}

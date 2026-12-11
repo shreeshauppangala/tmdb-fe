@@ -1,4 +1,9 @@
 {
-  "src/**/*.{js,jsx,ts,tsx}": "eslint --fix",
-  "src/**/*.{js,jsx,ts,tsx,css,scss,md}": "prettier --write --ignore-unknown"
+  "*.{ts,tsx}": [
+    "eslint --fix --max-warnings=0",
+    "prettier --write"
+  ],
+  "*.{js,css,md}": [
+    "prettier --write"
+  ]
 }
