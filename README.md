@@ -51,16 +51,16 @@ A responsive web application for discovering trending movies and TV shows, searc
    npm start
    ```
 
-   Opens the app at [http://localhost:3000](http://localhost:3000) with `/api/tmdb` requests proxied automatically.
+   Opens the app at [http://localhost:5173](http://localhost:5173) with `/api/tmdb` requests proxied automatically.
 
 ## Available Scripts
 
 | Script | Command | Description |
 | --- | --- | --- |
-| Start dev server | `npm start` | Runs the app in development mode at `http://localhost:3000`. |
+| Start dev server | `npm start` | Runs the app in development mode at `http://localhost:5173`. |
 | Run tests | `npm test` | Launches the Jest / React Testing Library test runner. |
 | Production build | `npm run build` | Bundles the app for production into the `build/` directory. |
-| Serve production | `npm run serve` | Runs `node server.js` to serve `build/` and proxy `/api/tmdb` (uses `PORT`, default `3000`). |
+| Serve production | `npm run serve` | Runs `node server.js` to serve `build/` and proxy `/api/tmdb` (uses `PORT`, default `5173`). |
 
 ## Production Serving & Deployment
 

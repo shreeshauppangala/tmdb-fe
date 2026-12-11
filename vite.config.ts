@@ -40,7 +40,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
-      port: 3000,
+      open: true,
       proxy: {
         '/api/tmdb': {
           target: parsedUrl.origin,

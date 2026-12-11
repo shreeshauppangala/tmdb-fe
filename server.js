@@ -26,7 +26,7 @@ const loadEnvFile = () => {
 
 loadEnvFile();
 
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT) || 5173;
 const BUILD_DIR = path.join(ROOT_DIR, 'build');
 const API_KEY = process.env.TMDB_API_KEY || process.env.REACT_APP_API_KEY || '';
 const RAW_BASE_URL =
