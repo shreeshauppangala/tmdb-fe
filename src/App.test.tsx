@@ -296,7 +296,6 @@ test('resolves proxy, external proxy URL, and direct TMDB client configs', () =>
   expect(
     tmdbApi.resolveTmdbClientConfig({
       VITE_TMDB_API_BASE_URL: 'https://proxy.example.com/api/tmdb',
-      VITE_TMDB_DIRECT_MODE: 'true',
       VITE_TMDB_API_KEY: 'ignored-when-proxy-set',
     }),
   ).toEqual({
@@ -305,7 +304,6 @@ test('resolves proxy, external proxy URL, and direct TMDB client configs', () =>
 
   expect(
     tmdbApi.resolveTmdbClientConfig({
-      VITE_TMDB_DIRECT_MODE: 'true',
       VITE_TMDB_API_KEY: 'demo-key',
     }),
   ).toEqual({

@@ -31,9 +31,8 @@ export const resolveTmdbClientConfig = (
     };
   }
 
-  const directMode = env.VITE_TMDB_DIRECT_MODE === 'true';
   const directKey = env.VITE_TMDB_API_KEY?.trim();
-  if (directMode && directKey) {
+  if (directKey) {
     return {
       baseURL: ensureTrailingSlash(env.VITE_TMDB_BASE_URL?.trim() || DEFAULT_TMDB_BASE_URL),
       directApiKey: directKey,
