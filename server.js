@@ -26,13 +26,13 @@ const loadEnvFile = () => {
 
 loadEnvFile();
 
-const PORT = Number(process.env.PORT) || 5173;
+const PORT = Number(process.env.PORT) || 3000;
 const BUILD_DIR = path.join(ROOT_DIR, 'build');
 const API_KEY = process.env.TMDB_API_KEY || process.env.REACT_APP_API_KEY || '';
+const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || '*';
+const ALLOWED_PREFIXES = ['trending/', 'search/multi', 'movie/', 'tv/', 'person/'];
 const RAW_BASE_URL =
-  process.env.TMDB_BASE_URL ||
-  process.env.REACT_APP_BASE_URL ||
-  'https://api.themoviedb.org/3/';
+  process.env.TMDB_BASE_URL || process.env.REACT_APP_BASE_URL || 'https://api.themoviedb.org/3/';
 const BASE_URL = RAW_BASE_URL.endsWith('/') ? RAW_BASE_URL : `${RAW_BASE_URL}/`;
 
 const MIME_TYPES = {
@@ -46,14 +46,42 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon',
 };
 
+const getCorsHeaders = (req) => ({
+  'Access-Control-Allow-Origin':
+    ALLOWED_ORIGIN === '*' ? req.headers.origin || '*' : ALLOWED_ORIGIN,
+  'Access-Control-Allow-Methods': 'GET, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+});
+
 const proxyTmdb = (req, res) => {
+  const corsHeaders = getCorsHeaders(req);
+
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, corsHeaders);
+    res.end();
+    return;
+  }
+
+  if (req.method !== 'GET') {
+    res.writeHead(405, { ...corsHeaders, 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ message: 'Method not allowed.' }));
+    return;
+  }
+
   if (!API_KEY) {
-    res.writeHead(500, { 'Content-Type': 'application/json' });
+    res.writeHead(500, { ...corsHeaders, 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ message: 'TMDB_API_KEY is not configured on the server.' }));
     return;
   }
 
-  const upstreamPath = (req.url || '').replace(/^\/api\/tmdb\/?/, '');
+  const upstreamPath = (req.url || '').replace(/^\/api\/tmdb\/?/, '').replace(/^\//, '');
+  const pathWithoutQuery = upstreamPath.split('?')[0];
+  if (!ALLOWED_PREFIXES.some((prefix) => pathWithoutQuery.startsWith(prefix))) {
+    res.writeHead(403, { ...corsHeaders, 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ message: 'Endpoint not permitted.' }));
+    return;
+  }
+
   const targetUrl = new URL(upstreamPath, BASE_URL);
   targetUrl.searchParams.set('api_key', API_KEY);
 
@@ -61,13 +89,14 @@ const proxyTmdb = (req, res) => {
   const upstreamReq = client.request(
     targetUrl,
     {
-      method: req.method,
+      method: 'GET',
       headers: {
         Accept: 'application/json',
       },
     },
     (upstreamRes) => {
       res.writeHead(upstreamRes.statusCode || 502, {
+        ...corsHeaders,
         'Content-Type': upstreamRes.headers['content-type'] || 'application/json',
       });
       upstreamRes.pipe(res);
@@ -75,7 +104,7 @@ const proxyTmdb = (req, res) => {
   );
 
   upstreamReq.on('error', () => {
-    res.writeHead(502, { 'Content-Type': 'application/json' });
+    res.writeHead(502, { ...corsHeaders, 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ message: 'Failed to reach TMDB upstream.' }));
   });
 
@@ -97,7 +126,13 @@ const serveStatic = (req, res) => {
 };
 
 const server = http.createServer((req, res) => {
-  if ((req.url || '').startsWith('/api/tmdb')) {
+  const url = req.url || '/';
+  if (url === '/health') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ ok: true }));
+    return;
+  }
+  if (url.startsWith('/api/tmdb')) {
     proxyTmdb(req, res);
     return;
   }

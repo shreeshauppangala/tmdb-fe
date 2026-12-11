@@ -8,7 +8,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  { ignores: ['build', 'dist', 'node_modules'] },
+  { ignores: ['build', 'dist', 'node_modules', 'functions', 'workers'] },
   {
     extends: [
       js.configs.recommended,

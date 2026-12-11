@@ -287,3 +287,29 @@ test('renders 404 page for unknown routes', () => {
   expect(screen.getByRole('heading', { name: '404' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /back to home/i })).toHaveAttribute('href', '/');
 });
+
+test('resolves proxy, external proxy URL, and direct TMDB client configs', () => {
+  expect(tmdbApi.resolveTmdbClientConfig({})).toEqual({
+    baseURL: '/api/tmdb/',
+  });
+
+  expect(
+    tmdbApi.resolveTmdbClientConfig({
+      VITE_TMDB_API_BASE_URL: 'https://proxy.example.com/api/tmdb',
+      VITE_TMDB_DIRECT_MODE: 'true',
+      VITE_TMDB_API_KEY: 'ignored-when-proxy-set',
+    }),
+  ).toEqual({
+    baseURL: 'https://proxy.example.com/api/tmdb/',
+  });
+
+  expect(
+    tmdbApi.resolveTmdbClientConfig({
+      VITE_TMDB_DIRECT_MODE: 'true',
+      VITE_TMDB_API_KEY: 'demo-key',
+    }),
+  ).toEqual({
+    baseURL: 'https://api.themoviedb.org/3/',
+    directApiKey: 'demo-key',
+  });
+});
