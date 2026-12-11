@@ -1,7 +1,9 @@
 import { QueryClient } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, expect, MockedFunction, test, vi } from 'vitest';
+
 import * as tmdbApi from 'api/tmdb';
+
 import App from './App';
 
 vi.mock('api/tmdb', async () => {

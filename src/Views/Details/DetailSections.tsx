@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Avatar, Box, Button, Chip, IconButton, Typography } from '@mui/material';
 import dayjs from 'dayjs';
 import { Link as RouterLink } from 'react-router-dom';
+
 import { getTmdbImageUrl } from 'api/tmdb';
 import {
   CastMember,
   CrewMember,
-  TVShowDetails,
   TvEpisodeSummary,
+  TVShowDetails,
   VideoItem,
 } from 'constants/interface';
 

@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+
 import { fetchTrending } from 'api/tmdb';
 import { DataCards } from 'components';
 import { MovieShowApiResult, TvShowResult } from 'constants/interface';

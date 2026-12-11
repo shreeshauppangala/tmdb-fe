@@ -1,7 +1,8 @@
 import { useId, useState } from 'react';
+import { Box, IconButton, InputAdornment, styled,TextField, Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { useDebounceValue } from 'usehooks-ts';
-import { Box, IconButton, InputAdornment, TextField, Typography, styled } from '@mui/material';
+
 import { searchMulti } from 'api/tmdb';
 import { DataCards } from 'components';
 import { SearchShowPayload } from 'constants/interface';

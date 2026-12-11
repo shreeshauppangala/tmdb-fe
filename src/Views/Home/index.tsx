@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { Box } from '@mui/material';
+
 import { Search } from 'Views';
+
 import Cards from './Cards';
 import HeroBanner from './HeroBanner';
 

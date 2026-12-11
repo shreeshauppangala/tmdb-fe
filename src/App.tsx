@@ -1,8 +1,10 @@
 import { useMemo } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { CssBaseline, ThemeProvider, useMediaQuery } from '@mui/material';
-import { Route, BrowserRouter, Routes, Link as RouterLink, useLocation } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { BrowserRouter, Link as RouterLink, Route, Routes, useLocation } from 'react-router-dom';
+
 import { Details, Home, NotFoundPage } from 'Views';
+
 import { createAppTheme } from './theme';
 
 const TWENTY_FOUR_HOURS_MS = 1000 * 60 * 60 * 24;

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { Alert, Avatar, Box, Button, Chip, Skeleton, Typography } from '@mui/material';
+import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
+
 import { fetchMediaDetails, getTmdbImageUrl, isValidMediaType } from 'api/tmdb';
 import { DataCards } from 'components';
 import {
@@ -13,6 +14,7 @@ import {
   TVShowDetails,
   VideoItem,
 } from 'constants/interface';
+
 import {
   CreditsSection,
   FactItem,

@@ -1,7 +1,8 @@
 import { ReactNode } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { Box, Button, Chip, Skeleton, Typography } from '@mui/material';
+import { useQuery } from '@tanstack/react-query';
 import { Link as RouterLink } from 'react-router-dom';
+
 import { fetchTrending, getTmdbImageUrl } from 'api/tmdb';
 import { MovieShowApiResult, TvShowResult } from 'constants/interface';
 

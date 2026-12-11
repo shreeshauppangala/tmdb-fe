@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, Box, Button, Chip, Skeleton, Typography, styled } from '@mui/material';
+import { Alert, Box, Button, Chip, Skeleton, styled,Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
+
 import { getTmdbImageUrl } from 'api/tmdb';
 import { MediaListItem, MediaType } from 'constants/interface';
 
