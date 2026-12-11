@@ -48,7 +48,7 @@ const HeroBanner = ({ searchSlot }: HeroBannerProps) => {
           src={backdropUrl}
           alt=''
           aria-hidden='true'
-          {...({ fetchpriority: 'high' } as Record<string, string>)}
+          fetchPriority='high'
           style={{
             position: 'absolute',
             inset: 0,
@@ -91,7 +91,7 @@ const HeroBanner = ({ searchSlot }: HeroBannerProps) => {
         }}
       >
         <Box sx={{ maxWidth: 760, display: 'grid', gap: 1.5 }}>
-          <Box display='flex' alignItems='center' flexWrap='wrap' gap={1.25}>
+          <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 1.25 }}>
             <Chip
               label='TRENDING #1 TODAY'
               size='small'
@@ -153,7 +153,7 @@ const HeroBanner = ({ searchSlot }: HeroBannerProps) => {
           )}
 
           {featured ? (
-            <Box pt={0.5}>
+            <Box sx={{ pt: 0.5 }}>
               <Button
                 component={RouterLink}
                 to={`/movie/${featured.id}`}

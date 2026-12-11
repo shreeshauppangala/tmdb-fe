@@ -1,10 +1,13 @@
-const fs = require('fs');
-const http = require('http');
-const https = require('https');
-const path = require('path');
+import fs from 'node:fs';
+import http from 'node:http';
+import https from 'node:https';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 const loadEnvFile = () => {
-  const envPath = path.join(__dirname, '.env');
+  const envPath = path.join(ROOT_DIR, '.env');
   if (!fs.existsSync(envPath)) return;
   const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
   lines.forEach((line) => {
@@ -24,7 +27,7 @@ const loadEnvFile = () => {
 loadEnvFile();
 
 const PORT = Number(process.env.PORT) || 3000;
-const BUILD_DIR = path.join(__dirname, 'build');
+const BUILD_DIR = path.join(ROOT_DIR, 'build');
 const API_KEY = process.env.TMDB_API_KEY || process.env.REACT_APP_API_KEY || '';
 const RAW_BASE_URL =
   process.env.TMDB_BASE_URL ||
@@ -50,7 +53,7 @@ const proxyTmdb = (req, res) => {
     return;
   }
 
-  const upstreamPath = req.url.replace(/^\/api\/tmdb\/?/, '');
+  const upstreamPath = (req.url || '').replace(/^\/api\/tmdb\/?/, '');
   const targetUrl = new URL(upstreamPath, BASE_URL);
   targetUrl.searchParams.set('api_key', API_KEY);
 

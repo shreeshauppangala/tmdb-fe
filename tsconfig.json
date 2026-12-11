@@ -1,29 +1,29 @@
 {
   "compilerOptions": {
-    "target": "esnext",
-    "baseUrl": "src",
-    "lib": ["dom", "dom.iterable", "esnext", "es5", "es6", "es2015", "es2017", "es2020"],
-    "allowJs": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "strict": true,
-    "forceConsistentCasingInFileNames": true,
-    "module": "esnext",
-    "noFallthroughCasesInSwitch": true,
-    "moduleResolution": "node",
-    "resolveJsonModule": true,
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
     "isolatedModules": true,
+    "moduleDetection": "force",
     "noEmit": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "types": ["vitest/globals", "vite/client", "node"],
+    "paths": {
+      "api/*": ["./src/api/*"],
+      "components": ["./src/components/index.tsx"],
+      "components/*": ["./src/components/*"],
+      "constants/*": ["./src/constants/*"],
+      "Views": ["./src/Views/index.tsx"],
+      "Views/*": ["./src/Views/*"]
+    }
   },
-  "include": [
-    "src",
-    "stories",
-    "./node_modules/esbuild-plugin-lit/modules.d.ts",
-    "public/AddEditForm.tsx"
-  ],
-  "exclude": ["node_modules"],
-  "rules": {
-    "variable-name": [true, "allow-leading-underscore"]
-  }
+  "include": ["src", "vite.config.ts", "vitest.config.ts"]
 }

@@ -159,4 +159,3 @@ const App = ({ queryClient = defaultQueryClient }: AppProps) => {
 };
 
 export default App;
-export { createDefaultQueryClient };

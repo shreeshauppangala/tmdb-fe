@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useDebounce } from 'usehooks-ts';
+import { useDebounceValue } from 'usehooks-ts';
 import { Box, IconButton, InputAdornment, TextField, Typography, styled } from '@mui/material';
 import { searchMulti } from 'api/tmdb';
 import { DataCards } from 'components';
@@ -44,7 +44,7 @@ const SearchFieldWrapper = styled(Box)(() => ({
 
 const Search = () => {
   const [query, setQuery] = useState('');
-  const debouncedQuery = useDebounce(query, 400);
+  const [debouncedQuery] = useDebounceValue(query, 400);
   const trimmedDebouncedQuery = debouncedQuery.trim();
   const hasTypedQuery = query.trim().length > 0;
   const searchInputId = useId();
@@ -84,43 +84,45 @@ const Search = () => {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder='Search movies, TV shows, or people...'
-            InputProps={{
-              inputProps: {
+            slotProps={{
+              htmlInput: {
                 'aria-describedby': searchHintId,
               },
-              startAdornment: (
-                <InputAdornment position='start' sx={{ color: '#7dd3fc', pl: 0.5 }}>
-                  <svg width='20' height='20' viewBox='0 0 24 24' fill='none' aria-hidden='true'>
-                    <circle cx='11' cy='11' r='7' stroke='currentColor' strokeWidth='2' />
-                    <path
-                      d='M20 20l-3.5-3.5'
-                      stroke='currentColor'
-                      strokeWidth='2'
-                      strokeLinecap='round'
-                    />
-                  </svg>
-                </InputAdornment>
-              ),
-              endAdornment: query ? (
-                <InputAdornment position='end'>
-                  <IconButton
-                    type='button'
-                    aria-label='Clear search'
-                    onClick={() => setQuery('')}
-                    size='small'
-                    sx={{ minWidth: 36, minHeight: 36, color: '#cbd5e1' }}
-                  >
-                    <svg width='18' height='18' viewBox='0 0 24 24' fill='none' aria-hidden='true'>
+              input: {
+                startAdornment: (
+                  <InputAdornment position='start' sx={{ color: '#7dd3fc', pl: 0.5 }}>
+                    <svg width='20' height='20' viewBox='0 0 24 24' fill='none' aria-hidden='true'>
+                      <circle cx='11' cy='11' r='7' stroke='currentColor' strokeWidth='2' />
                       <path
-                        d='M18 6L6 18M6 6l12 12'
+                        d='M20 20l-3.5-3.5'
                         stroke='currentColor'
                         strokeWidth='2'
                         strokeLinecap='round'
                       />
                     </svg>
-                  </IconButton>
-                </InputAdornment>
-              ) : null,
+                  </InputAdornment>
+                ),
+                endAdornment: query ? (
+                  <InputAdornment position='end'>
+                    <IconButton
+                      type='button'
+                      aria-label='Clear search'
+                      onClick={() => setQuery('')}
+                      size='small'
+                      sx={{ minWidth: 36, minHeight: 36, color: '#cbd5e1' }}
+                    >
+                      <svg width='18' height='18' viewBox='0 0 24 24' fill='none' aria-hidden='true'>
+                        <path
+                          d='M18 6L6 18M6 6l12 12'
+                          stroke='currentColor'
+                          strokeWidth='2'
+                          strokeLinecap='round'
+                        />
+                      </svg>
+                    </IconButton>
+                  </InputAdornment>
+                ) : null,
+              },
             }}
           />
         </SearchFieldWrapper>

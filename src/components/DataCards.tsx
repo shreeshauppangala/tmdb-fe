@@ -223,7 +223,7 @@ const DataCards = ({
   if (isError) {
     return (
       <Box component='section' id={sectionId} aria-label={sectionTitle} sx={{ minWidth: 0, width: '100%' }}>
-        <Typography component='h2' variant='h5' fontWeight={700} mb={1.5}>
+        <Typography component='h2' variant='h5' sx={{ fontWeight: 700, mb: 1.5 }}>
           {sectionTitle}
         </Typography>
         <Alert
@@ -251,7 +251,7 @@ const DataCards = ({
       sx={{ minWidth: 0, width: '100%', scrollMarginTop: '72px' }}
     >
       <CarouselHeader>
-        <Box display='flex' alignItems='center' gap={1.25}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
           <span
             aria-hidden='true'
             style={{
@@ -262,7 +262,7 @@ const DataCards = ({
               display: 'inline-block',
             }}
           />
-          <Typography component='h2' variant='h5' fontWeight={800} letterSpacing='-0.01em'>
+          <Typography component='h2' variant='h5' sx={{ fontWeight: 800, letterSpacing: '-0.01em' }}>
             {sectionTitle}
           </Typography>
           {!isLoading && items.length > 0 ? (
@@ -345,7 +345,7 @@ const DataCards = ({
               }}
             >
               <Skeleton variant='rectangular' sx={{ width: '100%', aspectRatio: '2 / 3', height: 'auto' }} />
-              <Box p={1.5}>
+              <Box sx={{ p: 1.5 }}>
                 <Skeleton variant='text' width='85%' height={22} />
                 <Skeleton variant='text' width='45%' height={18} />
               </Box>
@@ -353,7 +353,7 @@ const DataCards = ({
           ))}
         </div>
       ) : items.length === 0 ? (
-        <Typography color='text.secondary' py={2}>
+        <Typography sx={{ color: 'text.secondary', py: 2 }}>
           No items available to display.
         </Typography>
       ) : (
@@ -376,7 +376,7 @@ const DataCards = ({
                 : null;
             const isHeroCandidate = prioritizeFirstImage && index === 0;
             const imgPriorityProps = isHeroCandidate
-              ? ({ fetchpriority: 'high' } as Record<string, string>)
+              ? { fetchPriority: 'high' as const }
               : { loading: 'lazy' as const };
 
             return (
@@ -399,7 +399,7 @@ const DataCards = ({
                       />
                     ) : (
                       <PosterFallback>
-                        <Box display='flex' flexDirection='column' alignItems='center' gap={1}>
+                        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 }}>
                           <svg width='36' height='36' viewBox='0 0 24 24' fill='none' aria-hidden='true'>
                             <rect
                               x='3'

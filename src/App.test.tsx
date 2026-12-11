@@ -1,23 +1,24 @@
 import { QueryClient } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { beforeEach, expect, MockedFunction, test, vi } from 'vitest';
 import * as tmdbApi from 'api/tmdb';
 import App from './App';
 
-jest.mock('api/tmdb', () => {
-  const actual = jest.requireActual('api/tmdb');
+vi.mock('api/tmdb', async () => {
+  const actual = await vi.importActual<typeof import('api/tmdb')>('api/tmdb');
   return {
     ...actual,
-    fetchTrending: jest.fn(),
-    searchMulti: jest.fn(),
-    fetchMediaDetails: jest.fn(),
+    fetchTrending: vi.fn(),
+    searchMulti: vi.fn(),
+    fetchMediaDetails: vi.fn(),
   };
 });
 
-const mockedFetchTrending = tmdbApi.fetchTrending as jest.MockedFunction<
+const mockedFetchTrending = tmdbApi.fetchTrending as MockedFunction<
   typeof tmdbApi.fetchTrending
 >;
-const mockedSearchMulti = tmdbApi.searchMulti as jest.MockedFunction<typeof tmdbApi.searchMulti>;
-const mockedFetchDetails = tmdbApi.fetchMediaDetails as jest.MockedFunction<
+const mockedSearchMulti = tmdbApi.searchMulti as MockedFunction<typeof tmdbApi.searchMulti>;
+const mockedFetchDetails = tmdbApi.fetchMediaDetails as MockedFunction<
   typeof tmdbApi.fetchMediaDetails
 >;
 
@@ -31,10 +32,10 @@ const createTestClient = () =>
   });
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   window.history.pushState({}, '', '/');
 
-  mockedFetchTrending.mockImplementation(async (type) => {
+  mockedFetchTrending.mockImplementation(async (type: 'movie' | 'tv') => {
     if (type === 'movie') {
       return {
         page: 1,

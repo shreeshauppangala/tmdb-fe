@@ -182,7 +182,12 @@ const pickFeaturedTrailer = (videos: VideoItem[] | undefined): VideoItem | null 
 const Details = () => {
   const { type, id } = useParams<{ type: string; id: string }>();
   const navigate = useNavigate();
-  const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null);
+  const routeKey = `${type ?? ''}/${id ?? ''}`;
+  const [selectedVideo, setSelectedVideo] = useState<{
+    routeKey: string;
+    video: VideoItem;
+  } | null>(null);
+  const activeVideo = selectedVideo?.routeKey === routeKey ? selectedVideo.video : null;
 
   const validType = isValidMediaType(type);
   const validId = Boolean(id && /^\d+$/.test(id));
@@ -199,10 +204,6 @@ const Details = () => {
     : isTvDetails(type, data) || isPersonDetails(type, data)
       ? data.name
       : 'Details';
-
-  useEffect(() => {
-    setActiveVideo(null);
-  }, [type, id]);
 
   useEffect(() => {
     if (data && displayTitle) {
@@ -241,7 +242,7 @@ const Details = () => {
           }}
         >
           <Skeleton variant='rounded' sx={{ width: '100%', aspectRatio: '2 / 3', height: 'auto' }} />
-          <Box display='grid' gap={2} alignContent='start'>
+          <Box sx={{ display: 'grid', gap: 2, alignContent: 'start' }}>
             <Skeleton variant='text' width='65%' height={52} />
             <Skeleton variant='text' width='40%' height={28} />
             <Skeleton variant='rounded' width='100%' height={140} />
@@ -354,7 +355,7 @@ const Details = () => {
         }}
       >
         <Box sx={{ width: '100%', px: 'clamp(1rem, 2.5vw, 2.5rem)', py: { xs: 3, sm: 4 } }}>
-          <Box display='flex' alignItems='center' gap={1.5} mb={2.5}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2.5 }}>
             <Button
               type='button'
               variant='outlined'
@@ -388,7 +389,7 @@ const Details = () => {
               alignItems: 'start',
             }}
           >
-            <Box display='grid' gap={1.5} sx={{ maxWidth: { xs: 240, md: '100%' } }}>
+            <Box sx={{ display: 'grid', gap: 1.5, maxWidth: { xs: 240, md: '100%' } }}>
               <Box
                 sx={{
                   borderRadius: '16px',
@@ -404,7 +405,7 @@ const Details = () => {
                     alt={`${displayTitle} ${isPersonDetails(type, data) ? 'portrait' : 'poster'}`}
                     width={240}
                     height={360}
-                    {...({ fetchpriority: 'high' } as Record<string, string>)}
+                    fetchPriority='high'
                     style={{
                       display: 'block',
                       width: '100%',
@@ -434,7 +435,7 @@ const Details = () => {
                   type='button'
                   variant='contained'
                   fullWidth
-                  onClick={() => setActiveVideo(featuredTrailer)}
+                  onClick={() => setSelectedVideo({ routeKey, video: featuredTrailer })}
                   sx={{
                     borderRadius: 999,
                     fontWeight: 700,
@@ -448,9 +449,9 @@ const Details = () => {
               ) : null}
             </Box>
 
-            <Box display='grid' gap={1.75} alignContent='start'>
+            <Box sx={{ display: 'grid', gap: 1.75, alignContent: 'start' }}>
               <Box>
-                <Box display='flex' alignItems='center' gap={1} flexWrap='wrap' mb={1.25}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap', mb: 1.25 }}>
                   <Chip
                     label={type === 'tv' ? 'TV Series' : type === 'person' ? 'Person' : 'Movie'}
                     size='small'
@@ -497,9 +498,9 @@ const Details = () => {
                 ) : null}
               </Box>
 
-              <Box display='flex' flexWrap='wrap' alignItems='center' gap={2}>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 2 }}>
                 {ratingLabel ? (
-                  <Typography variant='subtitle1' fontWeight={700} sx={{ color: '#fbbf24' }}>
+                  <Typography variant='subtitle1' sx={{ fontWeight: 700, color: '#fbbf24' }}>
                     {ratingLabel}
                     {!isPersonDetails(type, data) && data.vote_count > 0
                       ? ` (${data.vote_count.toLocaleString()} votes)`
@@ -534,7 +535,7 @@ const Details = () => {
               </Box>
 
               {genres.length > 0 ? (
-                <Box display='flex' flexWrap='wrap' gap={1}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
                   {genres.map((genre) => (
                     <Chip
                       key={genre.id}
@@ -551,7 +552,7 @@ const Details = () => {
               ) : null}
 
               <Box>
-                <Typography component='h2' variant='subtitle1' fontWeight={700} sx={{ color: '#ffffff', mb: 0.5 }}>
+                <Typography component='h2' variant='subtitle1' sx={{ fontWeight: 700, color: '#ffffff', mb: 0.5 }}>
                   {isPersonDetails(type, data) ? 'Biography' : 'Overview'}
                 </Typography>
                 <Typography variant='body2' sx={{ color: '#e2e8f0', lineHeight: 1.65, maxWidth: '68ch' }}>
@@ -564,7 +565,7 @@ const Details = () => {
                   <Typography variant='caption' sx={{ color: '#94a3b8', fontWeight: 700, display: 'block', mb: 0.75 }}>
                     {directors.length === 1 ? 'DIRECTOR' : 'DIRECTORS'}
                   </Typography>
-                  <Box display='flex' flexWrap='wrap' gap={1}>
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
                     {directors.map((director) => (
                       <Chip
                         key={director.credit_id || director.id}
@@ -597,7 +598,7 @@ const Details = () => {
                   <Typography variant='caption' sx={{ color: '#94a3b8', fontWeight: 700, display: 'block', mb: 0.75 }}>
                     CREATED BY
                   </Typography>
-                  <Box display='flex' flexWrap='wrap' gap={1}>
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
                     {data.created_by.map((creator) => (
                       <Chip
                         key={creator.id}
@@ -642,14 +643,14 @@ const Details = () => {
                   <Typography variant='caption' sx={{ color: '#94a3b8', fontWeight: 700 }}>
                     COLLECTION:
                   </Typography>
-                  <Typography variant='body2' fontWeight={700} sx={{ color: '#f8fafc' }}>
+                  <Typography variant='body2' sx={{ fontWeight: 700, color: '#f8fafc' }}>
                     {data.belongs_to_collection.name}
                   </Typography>
                 </Box>
               ) : null}
 
               {homepage || imdbUrl ? (
-                <Box display='flex' flexWrap='wrap' gap={1.25} pt={0.5}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.25, pt: 0.5 }}>
                   {homepage ? (
                     <Button
                       component='a'
@@ -723,7 +724,7 @@ const Details = () => {
             <CreditsSection cast={data.credits?.cast} crew={data.credits?.crew} />
             <VideosSection
               videos={data.videos?.results}
-              onSelectVideo={(video) => setActiveVideo(video)}
+              onSelectVideo={(video) => setSelectedVideo({ routeKey, video })}
             />
             {recommendations.length > 0 ? (
               <DataCards
@@ -747,7 +748,7 @@ const Details = () => {
         ) : null}
       </Box>
 
-      <VideoPlayerDialog activeVideo={activeVideo} onClose={() => setActiveVideo(null)} />
+      <VideoPlayerDialog activeVideo={activeVideo} onClose={() => setSelectedVideo(null)} />
     </Box>
   );
 };

@@ -20,13 +20,13 @@ const NotFoundPage = () => {
         justifyItems: 'center',
       }}
     >
-      <Typography component='h1' variant='h2' fontWeight={800}>
+      <Typography component='h1' variant='h2' sx={{ fontWeight: 800 }}>
         404
       </Typography>
-      <Typography variant='h5' fontWeight={700}>
+      <Typography variant='h5' sx={{ fontWeight: 700 }}>
         Page not found
       </Typography>
-      <Typography color='text.secondary'>
+      <Typography sx={{ color: 'text.secondary' }}>
         The page you requested does not exist or may have moved.
       </Typography>
       <Button component={RouterLink} to='/' variant='contained' sx={{ mt: 1 }}>

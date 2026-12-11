@@ -24,7 +24,7 @@ export interface CompanyOrNetwork {
 }
 
 const SectionHeading = ({ title, badge }: { title: string; badge?: string | number }) => (
-  <Box display='flex' alignItems='center' gap={1.25} mb={2}>
+  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 2 }}>
     <span
       aria-hidden='true'
       style={{
@@ -35,7 +35,7 @@ const SectionHeading = ({ title, badge }: { title: string; badge?: string | numb
         display: 'inline-block',
       }}
     />
-    <Typography component='h2' variant='h5' fontWeight={800} letterSpacing='-0.01em'>
+    <Typography component='h2' variant='h5' sx={{ fontWeight: 800, letterSpacing: '-0.01em' }}>
       {title}
     </Typography>
     {badge !== undefined && badge !== 0 && badge !== '' ? (
@@ -83,7 +83,7 @@ const SnapshotEntities = ({
     >
       {label}
     </Typography>
-    <Box display='flex' flexWrap='wrap' gap={1}>
+    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
       {items.slice(0, 6).map((item) => {
         const logoUrl = getTmdbImageUrl(item.logo_path, 'w185');
         return (
@@ -120,7 +120,7 @@ const SnapshotEntities = ({
                 />
               </Box>
             ) : null}
-            <Typography variant='caption' fontWeight={600} sx={{ color: '#f8fafc' }}>
+            <Typography variant='caption' sx={{ fontWeight: 600, color: '#f8fafc' }}>
               {item.name}
             </Typography>
           </Box>
@@ -182,7 +182,7 @@ export const HeroSnapshotCard = ({
           }}
         >
           {validFacts.map((fact) => (
-            <Box key={fact.label} minWidth={0}>
+            <Box key={fact.label} sx={{ minWidth: 0 }}>
               <Typography
                 variant='caption'
                 sx={{
@@ -198,8 +198,7 @@ export const HeroSnapshotCard = ({
               </Typography>
               <Typography
                 variant='body2'
-                fontWeight={600}
-                sx={{ color: '#f8fafc', wordBreak: 'break-word', lineHeight: 1.35 }}
+                sx={{ fontWeight: 600, color: '#f8fafc', wordBreak: 'break-word', lineHeight: 1.35 }}
               >
                 {fact.value}
               </Typography>
@@ -229,7 +228,7 @@ export const HeroSnapshotCard = ({
           >
             Also Known As
           </Typography>
-          <Box display='flex' flexWrap='wrap' gap={0.75}>
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
             {alsoKnownAs.slice(0, 6).map((alias) => (
               <Chip
                 key={alias}
@@ -280,10 +279,10 @@ const EpisodeCard = ({ label, episode }: { label: string; episode: TvEpisodeSumm
           }}
         />
       ) : null}
-      <Box display='grid' gap={0.75} alignContent='start'>
-        <Box display='flex' alignItems='center' flexWrap='wrap' gap={1}>
+      <Box sx={{ display: 'grid', gap: 0.75, alignContent: 'start' }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
           <Chip label={label} size='small' color='primary' variant='outlined' />
-          <Typography variant='caption' fontWeight={700} color='text.secondary'>
+          <Typography variant='caption' sx={{ fontWeight: 700, color: 'text.secondary' }}>
             S{episode.season_number} · E{episode.episode_number}
           </Typography>
           {airDate ? (
@@ -297,12 +296,12 @@ const EpisodeCard = ({ label, episode }: { label: string; episode: TvEpisodeSumm
             </Typography>
           ) : null}
           {episode.vote_average > 0 ? (
-            <Typography variant='caption' fontWeight={700} sx={{ color: 'secondary.main' }}>
+            <Typography variant='caption' sx={{ fontWeight: 700, color: 'secondary.main' }}>
               ★ {episode.vote_average.toFixed(1)}
             </Typography>
           ) : null}
         </Box>
-        <Typography variant='subtitle1' fontWeight={700}>
+        <Typography variant='subtitle1' sx={{ fontWeight: 700 }}>
           {episode.name}
         </Typography>
         {episode.overview ? (
@@ -322,14 +321,16 @@ export const TvEpisodesAndSeasons = ({ show }: { show: TVShowDetails }) => {
   }
 
   return (
-    <Box display='grid' gap={4}>
+    <Box sx={{ display: 'grid', gap: 4 }}>
       {lastEp || nextEp ? (
         <Box component='section' aria-label='Latest and Upcoming Episodes'>
           <SectionHeading title='Episodes Spotlight' />
           <Box
-            display='grid'
-            gap={2}
-            sx={{ gridTemplateColumns: { xs: '1fr', lg: 'repeat(2, minmax(0, 1fr))' } }}
+            sx={{
+              display: 'grid',
+              gap: 2,
+              gridTemplateColumns: { xs: '1fr', lg: 'repeat(2, minmax(0, 1fr))' },
+            }}
           >
             {lastEp ? <EpisodeCard label='Last Episode' episode={lastEp} /> : null}
             {nextEp ? <EpisodeCard label='Next Episode' episode={nextEp} /> : null}
@@ -378,8 +379,8 @@ export const TvEpisodesAndSeasons = ({ show }: { show: TVShowDetails }) => {
                       }}
                     />
                   ) : null}
-                  <Box display='flex' flexDirection='column' gap={0.5} minWidth={0}>
-                    <Typography variant='subtitle2' fontWeight={700}>
+                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5, minWidth: 0 }}>
+                    <Typography variant='subtitle2' sx={{ fontWeight: 700 }}>
                       {season.name}
                     </Typography>
                     <Typography variant='caption' color='text.secondary'>
@@ -448,7 +449,15 @@ const PersonAvatarGrid = ({
 
   return (
     <Box component='section' aria-label={ariaLabel}>
-      <Box display='flex' alignItems='center' justifyContent='space-between' gap={2} flexWrap='wrap'>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 2,
+          flexWrap: 'wrap',
+        }}
+      >
         <SectionHeading title={title} badge={badgeLabel} />
         {canCollapse ? (
           <Button
@@ -498,7 +507,7 @@ const PersonAvatarGrid = ({
               <Avatar
                 src={photoUrl}
                 alt={person.name}
-                imgProps={{ loading: 'lazy' }}
+                slotProps={{ img: { loading: 'lazy' } }}
                 sx={{
                   width: 44,
                   height: 44,
@@ -515,12 +524,17 @@ const PersonAvatarGrid = ({
               >
                 {getInitials(person.name)}
               </Avatar>
-              <Box minWidth={0}>
-                <Typography variant='body2' fontWeight={700} noWrap>
+              <Box sx={{ minWidth: 0 }}>
+                <Typography variant='body2' noWrap sx={{ fontWeight: 700 }}>
                   {person.name}
                 </Typography>
                 {person.subtitle ? (
-                  <Typography variant='caption' color='text.secondary' noWrap display='block'>
+                  <Typography
+                    variant='caption'
+                    color='text.secondary'
+                    noWrap
+                    sx={{ display: 'block' }}
+                  >
                     {person.subtitle}
                   </Typography>
                 ) : null}
@@ -565,7 +579,7 @@ export const CreditsSection = ({
   if (topCastItems.length === 0 && keyCrewItems.length === 0) return null;
 
   return (
-    <Box display='grid' gap={4}>
+    <Box sx={{ display: 'grid', gap: 4 }}>
       {topCastItems.length > 0 ? (
         <PersonAvatarGrid
           title='Top Billed Cast'
@@ -670,14 +684,14 @@ export const VideosSection = ({
                   </Box>
                 </Box>
               </Box>
-              <Box p={1.5} display='grid' gap={0.5} width='100%'>
-                <Box display='flex' alignItems='center' gap={0.75} flexWrap='wrap'>
+              <Box sx={{ p: 1.5, display: 'grid', gap: 0.5, width: '100%' }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flexWrap: 'wrap' }}>
                   <Chip label={video.type} size='small' variant='outlined' sx={{ height: 22 }} />
                   {video.official ? (
                     <Chip label='Official' size='small' color='primary' sx={{ height: 22 }} />
                   ) : null}
                 </Box>
-                <Typography variant='body2' fontWeight={700}>
+                <Typography variant='body2' sx={{ fontWeight: 700 }}>
                   {video.name}
                 </Typography>
                 {published ? (
@@ -758,13 +772,13 @@ export const VideoPlayerDialog = ({
               borderBottom: '1px solid rgba(148, 163, 184, 0.2)',
             }}
           >
-            <Box display='flex' alignItems='center' gap={1} minWidth={0}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}>
               <Chip
                 label={activeVideo.type}
                 size='small'
                 sx={{ bgcolor: 'rgba(56, 189, 248, 0.2)', color: '#7dd3fc', fontWeight: 700 }}
               />
-              <Typography variant='subtitle1' fontWeight={700} noWrap sx={{ color: '#ffffff' }}>
+              <Typography variant='subtitle1' noWrap sx={{ fontWeight: 700, color: '#ffffff' }}>
                 {activeVideo.name}
               </Typography>
             </Box>
