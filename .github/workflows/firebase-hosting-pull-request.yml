@@ -23,7 +23,6 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          VITE_TMDB_API_BASE_URL: ${{ secrets.VITE_TMDB_API_BASE_URL }}
           VITE_TMDB_API_KEY: ${{ secrets.VITE_TMDB_API_KEY || secrets.TMDB_API_KEY || secrets.REACT_APP_API_KEY }}
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
